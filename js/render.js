@@ -1,5 +1,4 @@
 import { getPlantes } from "./plantes.js"
-
 export function renderPlantes(data) {
     const container = document.getElementById("container")
     const cards = data.map(card=>{

@@ -1,11 +1,11 @@
-export function formAjoute(){
+export function formAjoute() {
     const ajoutePlante = document.getElementById("ajoute-plante")
-    ajoutePlante.addEventListener("click", Event=>{
+    ajoutePlante.addEventListener("click", Event => {
         const body = document.querySelector("body")
         const form = document.createElement("form")
         form.id = "form-AJO-MODIF"
         form.className = "fixed z-3 left-[50%] top-50 flex flex-col gap-4 w-auto max-w-60vw bg-green-100 border border-green-950 rounded-lg p-4 text-gray-900"
-        form.innerHTML=  `
+        form.innerHTML = `
         <h2 class="text-lg font-bold flex gap-1"><img src="assets/image/plus.svg" alt="add">Ajouter une plante</h2>
         <hr class="text-gray-300/50 m-2">
         <div class="flex flex-col gap-2 md:flex-row">
@@ -79,9 +79,38 @@ export function formAjoute(){
     })
 
     const annuler = document.getElementById("AnnulerForm")
-    annuler.addEventListener('click', event=>{
+    annuler.addEventListener('click', event => {
         event.preventDefault()
         const form = document.querySelector('form-AJO-MODIF')
         form.remove()
     })
+}
+
+
+
+//recuperation plant
+
+export function recuperationObjet() {
+    const name = document.getElementById("nameFormAjoute").value.trim()
+    const scientificName = document.getElementById('scientifiqueNameForm').value.trim()
+    const category = document.getElementById("CategorieForm").value
+    const exposition = document.getElementById("expositionForm").value
+    const watering = document.getElementById("wateringForm").value
+    const quantity = document.getElementById("quentiteForm").value
+    const price = document.getElementById("prixForm").value.trim()
+    const image = document.getElementById("URLImg-form")
+
+
+    const objet = {
+        //"id": "plt-006",
+        name: name,
+        scientificName: scientificName,
+        category: category,
+        exposition: exposition,
+        watering: watering,
+        quantity: quantity,
+        price: price,
+        image: image
+    }
+    return objet;
 }

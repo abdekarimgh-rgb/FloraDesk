@@ -4,22 +4,24 @@ export function formAjoute() {
         const body = document.querySelector("body")
         const form = document.createElement("form")
         form.id = "form-AJO-MODIF"
-        form.className = "fixed z-3 left-[50%] top-50 flex flex-col gap-4 w-auto max-w-60vw bg-green-100 border border-green-950 rounded-lg p-4 text-gray-900"
+        form.className = "fixed z-3 inset-0 flex flex-col gap-4 w-full h-[100dvh] bg-green-100 border border-green-950 rounded-lg p-4 text-gray-900 overflow-y-auto md:inset-auto md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:w-[80%] md:max-w-3xl md:h-auto md:max-h-[85vh] md:rounded-lg" 
         form.innerHTML = `
         <h2 class="text-lg font-bold flex gap-1"><img src="assets/image/plus.svg" alt="add">Ajouter une plante</h2>
         <hr class="text-gray-300/50 m-2">
         <div class="flex flex-col gap-2 md:flex-row">
-            <div class="flex flex-col">
+            <div class="flex flex-col flex-1">
                 <label for="nameFormAjoute" class="font-semibold">Nom commun :</label>
                 <input type="text" name="nameFormAjoute" id="nameFormAjoute" 
                 class="border border-gray-400 bg-green-200 rounded-lg p-1.5"
                 placeholder="Ex: Menthe Verte">
+                <p class="alertName text-red-700"></p>
             </div>
-            <div class="flex flex-col">
+            <div class="flex flex-col flex-1">
                 <label for="scientifiqueNameForm" class="font-semibold">Nom scientifique :</label>
                 <input type="text" name="scientifiqueNameForm" id="scientifiqueNameForm"
                 class="border border-gray-400 bg-green-200 rounded-lg p-1.5"
                 placeholder="scientific Name">
+                <p class="alertscientifiqueNameForm text-red-700"></p>
             </div>
         </div>
 
@@ -30,6 +32,7 @@ export function formAjoute() {
                 class="border border-gray-400 bg-green-200 rounded-lg p-1.5">
                     <option value="">Selectionner...</option>
                 </select>
+                <p class="alertCategorieForm text-red-700"></p>
             </div>
             <div class="flex flex-col flex-1">
                 <label for="expositionForm" class="font-semibold">Exposition :</label>
@@ -37,14 +40,16 @@ export function formAjoute() {
                 class="border border-gray-400 bg-green-200 rounded-lg p-1.5">
                     <option value="">Selectionner...</option>
                 </select>
+                <p class="alertexpositionForm text-red-700"></p>
             </div>
         </div>
-        <div class="flex flex-col">
+        <div class="flex flex-col flex-1">
             <label for="wateringForm" class="font-semibold">Besoin en arrosage :</label>
             <select name="wateringForm" id="wateringForm"
             class="border border-gray-400 bg-green-200 rounded-lg p-1.5">
                 <option value="Selectionner..."></option>
             </select>
+            <p class="alertwateringForm text-red-700"></p>
         </div>
         <div class="flex flex-col gap-2 md:flex-row">
             <div class="flex flex-col flex-1">
@@ -52,19 +57,22 @@ export function formAjoute() {
                 <input type="number" name="quentiteForm" id="quentiteForm"
                 min="0"
                 class="border border-gray-400 bg-green-200 rounded-lg p-1.5">
+                <p class="alertquentiteForm text-red-700"></p>
             </div>
             <div class="flex flex-col flex-1">
                 <label for="prixForm" class="font-semibold">Quantité en stock :</label>
                 <input type="text" name="prixForm" id="prixForm"
                 placeholder=""
                 class="border border-gray-400 bg-green-200 rounded-lg p-1.5">
+                <p class="alertprixForm text-red-700"></p>
             </div>
         </div>
-        <div class="flex flex-col">
+        <div class="flex flex-col flex-1">
             <label for="URLImg-form" class="font-semibold">URL de l'image :</label>
             <input type="text" name="URLImg-form" id="URLImg-form"
             placeholder="https://images.unsplash.com/..."
             class="border border-gray-400 bg-green-200 rounded-lg p-1.5">
+            <p class="alertURLImg text-red-700"></p>
         </div>
         <hr class="text-gray-300/50 m-2">
         <div class="flex gap-2">
@@ -76,17 +84,54 @@ export function formAjoute() {
         </div>
         `
         body.appendChild(form)
-    })
 
-    const annuler = document.getElementById("AnnulerForm")
-    annuler.addEventListener('click', event => {
-        event.preventDefault()
-        const form = document.querySelector('form-AJO-MODIF')
-        form.remove()
+        const annuler = document.getElementById("AnnulerForm")
+        annuler.addEventListener("click", e => {
+            e.preventDefault()
+            form.remove()
+        });
+
+        form.addEventListener('submit', event => {
+            event.preventDefault()
+            validationFOrm()
+            console.log("test")
+        })
     })
 }
 
 
+
+function validationFOrm() {
+    const name = document.getElementById("nameFormAjoute")
+    const scientificName = document.getElementById('scientifiqueNameForm')
+    const category = document.getElementById("CategorieForm")
+    const exposition = document.getElementById("expositionForm")
+    const watering = document.getElementById("wateringForm")
+    const quantity = document.getElementById("quentiteForm")
+    const price = document.getElementById("prixForm")
+    const image = document.getElementById("URLImg-form")
+
+    const alertName = document.querySelector(".alertName")
+    const regexName = /^[a-zA-Z\s-]{3,}$/
+
+    if (!regexName.test(name.value)) {
+        alertName.textContent = "Le nom doit contient plus de 2 caracteres"
+    }
+    else {
+        alertName.textContent = ""
+    }
+
+
+    const alertscientifiqueNameForm = document.querySelector(".alertscientifiqueNameForm")
+    const regexscientifiaueName = /^[a-zA-Z\s-]{3,}$/
+
+    if (!regexscientifiaueName.test(scientificName.value)) {
+        alertscientifiqueNameForm.textContent = "Le nom doit contient plus de 2 caracteres"
+    }
+    else {
+        alertscientifiqueNameForm.textContent = ""
+    }
+}
 
 //recuperation plant
 
@@ -98,7 +143,7 @@ export function recuperationObjet() {
     const watering = document.getElementById("wateringForm").value
     const quantity = document.getElementById("quentiteForm").value
     const price = document.getElementById("prixForm").value.trim()
-    const image = document.getElementById("URLImg-form")
+    const image = document.getElementById("URLImg-form").value.trim()   // remembre add value !!!!!!!!!!!
 
 
     const objet = {

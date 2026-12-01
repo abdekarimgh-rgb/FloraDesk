@@ -1,4 +1,4 @@
-import { sauvguarder } from "./storage.js"
+import { sauvguarder, sauvguarderId } from "./storage.js"
 
 const PLANTS_URL = "./data/plantes.json"
 export async function getPlantes() {
@@ -17,6 +17,7 @@ export async function getPlantes() {
 
             const data = await response.json()
             console.log(data.plants)
+            sauvguarderId(data.plants.length)
             sauvguarder(data.plants)
             return data.plants
         }

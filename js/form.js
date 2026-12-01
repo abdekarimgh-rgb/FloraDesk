@@ -47,7 +47,7 @@ export function formAjoute() {
             <label for="wateringForm" class="font-semibold">Besoin en arrosage :</label>
             <select name="wateringForm" id="wateringForm"
             class="border border-gray-400 bg-green-200 rounded-lg p-1.5">
-                <option value="Selectionner..."></option>
+                <option value="">Selectionner...</option>
             </select>
             <p class="alertwateringForm text-red-700"></p>
         </div>
@@ -94,11 +94,11 @@ export function formAjoute() {
         form.addEventListener('submit', event => {
             event.preventDefault()
             validationFOrm()
-            console.log("test")
+            const newPlate = recuperationObjet()
+            console.log(newPlate)
         })
     })
 }
-
 
 
 function validationFOrm() {
@@ -127,10 +127,60 @@ function validationFOrm() {
 
     if (!regexscientifiaueName.test(scientificName.value)) {
         alertscientifiqueNameForm.textContent = "Le nom doit contient plus de 2 caracteres"
+        return
     }
     else {
         alertscientifiqueNameForm.textContent = ""
     }
+
+    const alertCategorieForm = document.querySelector(".alertCategorieForm")
+    if(category.value === ""){
+        alertCategorieForm.textContent = "Veuillez selectionner une catégorie"
+        return
+    }
+    else{
+        alertCategorieForm.textContent = ""
+    }
+
+    const alertexpositionForm = document.querySelector(".alertexpositionForm")
+    if(exposition.value === ""){
+        alertexpositionForm.textContent = "Veuillez selectionner une exposition"
+        return
+    }
+    else{
+        alertexpositionForm.textContent = ""
+    }
+
+    const alertwateringForm = document.querySelector(".alertwateringForm")
+    if(watering.value === ""){
+        alertwateringForm.textContent = "Veuillez selectionner une watering"
+        return
+    }
+    else{
+        alertwateringForm.textContent = ""
+    }
+
+    //la quantite number deja;
+
+    const alertprixForm = document.querySelector(".alertprixForm")
+    if(quantity.value === ""){
+        alertprixForm.textContent = "Veuillez saisir un prix"
+        return
+    }
+    else{
+        alertprixForm.textContent = ""
+    }
+
+    const regexURLimg = /^https:\/\//
+    const alertURLImg = document.querySelector(".alertURLImg")
+    if(image.value === "" || !regexURLimg.test(image.value)){
+        alertURLImg.textContent = "Veuillez entre un URL image"
+        return
+    }
+    else{
+        alertURLImg.textContent = ""
+    }
+
 }
 
 //recuperation plant
@@ -143,7 +193,7 @@ export function recuperationObjet() {
     const watering = document.getElementById("wateringForm").value
     const quantity = document.getElementById("quentiteForm").value
     const price = document.getElementById("prixForm").value.trim()
-    const image = document.getElementById("URLImg-form").value.trim()   // remembre add value !!!!!!!!!!!
+    const image = document.getElementById("URLImg-form").value.trim()
 
 
     const objet = {
@@ -157,5 +207,10 @@ export function recuperationObjet() {
         price: price,
         image: image
     }
-    return objet;
+    if(name === "" ||scientificName === "" ||category === "" ||exposition === "" || watering === "" || quantity ==="" || price === "" || image === ""){
+        return
+    }
+    else{
+        return objet
+    } 
 }

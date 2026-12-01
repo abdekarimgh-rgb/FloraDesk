@@ -203,7 +203,6 @@ export function recuperationObjet() {
     const price = document.getElementById("prixForm").value.trim()
     const image = document.getElementById("URLImg-form").value.trim()
 
-
     const objet = {
         //"id": "plt-006",
         name: name,

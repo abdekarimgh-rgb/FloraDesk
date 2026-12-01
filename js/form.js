@@ -1,10 +1,15 @@
+import { sauvguarder } from "./storage.js"
+
+const donnesLocalstorage = JSON.parse(localStorage.getItem("plantesData"))
+console.log("donnnes:", donnesLocalstorage)
+
 export function formAjoute() {
     const ajoutePlante = document.getElementById("ajoute-plante")
     ajoutePlante.addEventListener("click", Event => {
         const body = document.querySelector("body")
         const form = document.createElement("form")
         form.id = "form-AJO-MODIF"
-        form.className = "fixed z-3 inset-0 flex flex-col gap-4 w-full h-[100dvh] bg-green-100 border border-green-950 rounded-lg p-4 text-gray-900 overflow-y-auto md:inset-auto md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:w-[80%] md:max-w-3xl md:h-auto md:max-h-[85vh] md:rounded-lg" 
+        form.className = "fixed z-3 inset-0 flex flex-col gap-4 w-full h-[100dvh] bg-green-100 border border-green-950 rounded-lg p-4 text-gray-900 overflow-y-auto md:inset-auto md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:w-[80%] md:max-w-3xl md:h-auto md:max-h-[85vh] md:rounded-lg"
         form.innerHTML = `
         <h2 class="text-lg font-bold flex gap-1"><img src="assets/image/plus.svg" alt="add">Ajouter une plante</h2>
         <hr class="text-gray-300/50 m-2">
@@ -84,6 +89,7 @@ export function formAjoute() {
         </div>
         `
         body.appendChild(form)
+        replisSelectFom()
 
         const annuler = document.getElementById("AnnulerForm")
         annuler.addEventListener("click", e => {
@@ -95,6 +101,8 @@ export function formAjoute() {
             event.preventDefault()
             validationFOrm()
             const newPlate = recuperationObjet()
+            donnesLocalstorage.push(newPlate)
+            sauvguarder(donnesLocalstorage)
             console.log(newPlate)
         })
     })
@@ -134,50 +142,50 @@ function validationFOrm() {
     }
 
     const alertCategorieForm = document.querySelector(".alertCategorieForm")
-    if(category.value === ""){
+    if (category.value === "") {
         alertCategorieForm.textContent = "Veuillez selectionner une catégorie"
         return
     }
-    else{
+    else {
         alertCategorieForm.textContent = ""
     }
 
     const alertexpositionForm = document.querySelector(".alertexpositionForm")
-    if(exposition.value === ""){
+    if (exposition.value === "") {
         alertexpositionForm.textContent = "Veuillez selectionner une exposition"
         return
     }
-    else{
+    else {
         alertexpositionForm.textContent = ""
     }
 
     const alertwateringForm = document.querySelector(".alertwateringForm")
-    if(watering.value === ""){
+    if (watering.value === "") {
         alertwateringForm.textContent = "Veuillez selectionner une watering"
         return
     }
-    else{
+    else {
         alertwateringForm.textContent = ""
     }
 
     //la quantite number deja;
 
     const alertprixForm = document.querySelector(".alertprixForm")
-    if(quantity.value === ""){
+    if (quantity.value === "") {
         alertprixForm.textContent = "Veuillez saisir un prix"
         return
     }
-    else{
+    else {
         alertprixForm.textContent = ""
     }
 
     const regexURLimg = /^https:\/\//
     const alertURLImg = document.querySelector(".alertURLImg")
-    if(image.value === "" || !regexURLimg.test(image.value)){
+    if (image.value === "" || !regexURLimg.test(image.value)) {
         alertURLImg.textContent = "Veuillez entre un URL image"
         return
     }
-    else{
+    else {
         alertURLImg.textContent = ""
     }
 
@@ -207,10 +215,49 @@ export function recuperationObjet() {
         price: price,
         image: image
     }
-    if(name === "" ||scientificName === "" ||category === "" ||exposition === "" || watering === "" || quantity ==="" || price === "" || image === ""){
+
+    if (name === "" || scientificName === "" || category === "" || exposition === "" || watering === "" || quantity === "" || price === "" || image === "") {
         return
     }
-    else{
-        return objet
-    } 
+    return objet
+}
+
+
+function replisSelectFom() {
+    const category = document.getElementById("CategorieForm")
+    const exposition = document.getElementById("expositionForm")
+    const watering = document.getElementById("wateringForm")
+
+    const option1 = donnesLocalstorage.map(Element => {
+        return Element.category
+    })
+    const cat = new Set(option1)
+    cat.forEach(Element => {
+        const option = document.createElement("option")
+        option.value = Element
+        option.textContent = Element
+        category.appendChild(option)
+    })
+
+    const option2 = donnesLocalstorage.map(Element => {
+        return Element.exposition
+    })
+    const expos = new Set(option2)
+    cat.forEach(Element => {
+        const option = document.createElement("option")
+        option.value = Element
+        option.textContent = Element
+        exposition.appendChild(option)
+    })
+
+    const option3 = donnesLocalstorage.map(Element => {
+        return Element.exposition
+    })
+    const water = new Set(option3)
+    water.forEach(Element => {
+        const option = document.createElement("option")
+        option.value = Element
+        option.textContent = Element
+        watering.appendChild(option)
+    })
 }

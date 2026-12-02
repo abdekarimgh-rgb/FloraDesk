@@ -1083,6 +1083,21 @@
     .md\:rounded-lg {
       border-radius: var(--radius-lg);
     }
+    .md\:px-2 {
+      padding-inline: calc(var(--spacing) * 2);
+    }
+    .md\:px-10 {
+      padding-inline: calc(var(--spacing) * 10);
+    }
+    .md\:px-12 {
+      padding-inline: calc(var(--spacing) * 12);
+    }
+    .md\:px-14 {
+      padding-inline: calc(var(--spacing) * 14);
+    }
+    .md\:px-20 {
+      padding-inline: calc(var(--spacing) * 20);
+    }
   }
   @media (width >= 64rem) {
     .lg\:grid-cols-3 {

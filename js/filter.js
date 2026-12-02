@@ -24,7 +24,7 @@ export function filter(data) {
 
     function apliqueFilter() {
 
-        sershValue = searchName.value.toLowerCase().trim()
+        const sershValue = searchName.value.toLowerCase().trim()
 
         const filterValue = data.filter(Element => {
             const sersh = Element.name.toLowerCase().includes(sershValue)

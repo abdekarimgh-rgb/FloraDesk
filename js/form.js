@@ -293,8 +293,13 @@ function replisSelectFom() {
     })
 <<<<<<< Updated upstream
 }
+<<<<<<< Updated upstream
 =======
 }
+=======
+<<<<<<< Updated upstream
+=======
+>>>>>>> Stashed changes
 
 function replisageForModif(card) {
     document.getElementById("nameFormAjoute").value = card.name
@@ -447,5 +452,8 @@ function modifier() {
     })
 }
 modifier()
+<<<<<<< Updated upstream
 
+=======
+>>>>>>> Stashed changes
 >>>>>>> Stashed changes

@@ -81,4 +81,12 @@ function badgeCritique(data){
             badge.classList.add("hidden")
         }
     })
+    const criticalBanner = document.getElementById("criticalBanner")
+    let plantesCritique = data.reduce((total, Q)=>{
+        if(Q.quantity <= 5){
+            return total+1
+        }
+        return total
+    },0)
+    criticalBanner.textContent = `${plantesCritique} plantes en stock critique (quantité < 6)`
 }

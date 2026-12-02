@@ -1,4 +1,3 @@
-
 import { sauvguarder } from "./storage.js"
 export function renderPlantes(data) {
     const container = document.getElementById("container")
@@ -57,8 +56,9 @@ export function suppression(){
     const container = document.getElementById("container")
     container.addEventListener("click", event =>{
         const plantSibling = event.target.closest('.delete')
+        if(!plantSibling) return;
         const id = plantSibling.dataset.id
-        
+        console.log("suppression:", id)
         const donnesLocalStorage = JSON.parse(localStorage.getItem("plantesData"))
         
         const position = donnesLocalStorage.findIndex(Element=> Element.id === id )

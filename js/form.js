@@ -205,7 +205,6 @@ function validationFOrm() {
     else {
         alertURLImg.textContent = ""
     }
-    const form = document.getElementById("form-AJO-MODIF")
 }
 
 //recuperation plant
@@ -242,7 +241,6 @@ export function recuperationObjet() {
         price: price,
         image: image
     }
-
 
     if (objet.id === null || objet.name === "" || objet.scientificName === "" || objet.category === "" || objet.exposition === "" || objet.watering === "" || objet.quantity === "" || objet.price === "" || objet.image === "") {
         return false
@@ -303,7 +301,7 @@ function replisageForModif(card) {
 
 //modification
 
-function modifier() {
+export function modifier() {
     const container = document.getElementById("container")
     container.addEventListener('click', event => {
         const btnModifier = event.target.closest(".btnModiffer")
@@ -406,11 +404,15 @@ function modifier() {
             annuler.addEventListener("click", e => {
                 e.preventDefault()
                 form2.remove()
+                fakeId = null
             });
             replisageForModif(card)
 
             form2.addEventListener("submit", event => {
                 event.preventDefault()
+
+                if(validationFOrm() === false) return;
+
                 const cardModifier = recuperationObjet()
                 console.log(cardModifier)
                 if (cardModifier) {
@@ -440,5 +442,3 @@ function modifier() {
         }
     })
 }
-
-modifier()

@@ -33,9 +33,36 @@ export function filter(data) {
         })
 
         renderPlantes(filterValue)
+        trieAlphabit(filterValue)
     }
 
     searchName.addEventListener("input", apliqueFilter)
     categories.addEventListener("change", apliqueFilter)
 }
 
+export function trieAlphabit(data){
+    const trie = document.getElementById("trie")
+    trie.addEventListener("change", event=>{
+        const value = event.target.value
+        if(value === "A-Z"){
+            data.sort((a,b) => a.name.localeCompare(b.name))
+        }
+        else if(value === ("Z-A")){
+            data.sort((a,b)=>b.name.localeCompare(a.name))
+        }
+        else if(value === ("prix croissant")){
+            data.sort((a,b)=> a.price - b.price)
+        }
+        else if(value === ("prix décroissant")){
+            data.sort((a,b)=> b.price - a.price)
+        }
+        else if(value === ("Quantité croissant")){
+            data.sort((a,b)=> a.quantity - b.quantity)
+        }
+        else if(value === ("Quantité décroissant")){
+            data.sort((a,b)=> b.quantity - a.quantity)
+        }
+         renderPlantes(data)
+    })
+   
+}

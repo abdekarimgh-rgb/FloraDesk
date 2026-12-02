@@ -65,6 +65,7 @@ export function suppression(){
         
         const position = donnesLocalStorage.findIndex(Element=> Element.id === id )
         donnesLocalStorage.splice(position, 1)
+        statistique(donnesLocalStorage)
         sauvguarder(donnesLocalStorage)
         renderPlantes(donnesLocalStorage)
     })
@@ -89,4 +90,26 @@ function badgeCritique(data){
         return total
     },0)
     criticalBanner.textContent = `${plantesCritique} plantes en stock critique (quantité < 6)`
+}
+
+export function statistique(data){
+    const References = document.getElementById("References")
+    const QteTotale = document.getElementById("Qte-totale")
+    const ValeurTotale = document.getElementById("Valeur-totale")
+
+    let referNumber = data.reduce((totale, element)=>{
+        return totale + 1
+    },0)
+
+    let Qte = data.reduce((totale, element)=>{
+        return totale + Number(element.quantity)
+    },0)
+
+    let chiffreAffaire = data.reduce((totale, element)=>{
+        return totale + Number(element.price)
+    },0)
+    console.log(referNumber, Qte, chiffreAffaire)
+    References.textContent = referNumber
+    QteTotale.textContent = Qte
+    ValeurTotale.textContent = chiffreAffaire
 }

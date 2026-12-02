@@ -1,4 +1,4 @@
-import { renderPlantes } from "./render.js";
+import { renderPlantes, statistique } from "./render.js";
 import { sauvguarder, sauvguarderId } from "./storage.js"
 
 const donnesLocalstorage = JSON.parse(localStorage.getItem("plantesData"))
@@ -109,7 +109,7 @@ export function formAjoute() {
             const newPlate = recuperationObjet()
 
             donnesLocalstorage.push(newPlate)
-
+            statistique(donnesLocalstorage)
             renderPlantes(donnesLocalstorage)
             sauvguarder(donnesLocalstorage)
             const statusOperation = document.getElementById('statusOperation')

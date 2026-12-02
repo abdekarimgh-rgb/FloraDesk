@@ -220,8 +220,6 @@ export function recuperationObjet() {
     const price = document.getElementById("prixForm").value.trim()
     const image = document.getElementById("URLImg-form").value.trim()
 
-<<<<<<< Updated upstream
-=======
     let newId = null
     if (fakeId === null) {
         const nmbr = JSON.parse(localStorage.getItem("saveId"))
@@ -233,7 +231,6 @@ export function recuperationObjet() {
         newId = fakeId;
     }
 
->>>>>>> Stashed changes
     const objet = {
         id: newId,
         name: name,
@@ -291,9 +288,6 @@ function replisSelectFom() {
         option.textContent = Element
         watering.appendChild(option)
     })
-<<<<<<< Updated upstream
-}
-=======
 }
 
 function replisageForModif(card) {
@@ -448,4 +442,3 @@ function modifier() {
 }
 modifier()
 
->>>>>>> Stashed changes

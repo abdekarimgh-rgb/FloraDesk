@@ -35,8 +35,10 @@ export function renderPlantes(data) {
                         <button class="border px-3.5 py-1 rounded-lg bg-green-500/30 cursor-pointer">-</button>
                     </div>
                     <div class="flex gap-1 text-gray-800">
-                        <button class=" flex items-center border p-1 px-2 rounded-lg border-gray-600"><span class="material-symbols-outlined">edit_square</span> Modifier</button>
-                        <button class=" flex items-center border p-1 px-2 rounded-lg border-gray-600 "><span class="material-symbols-outlined">delete</span></button>
+                        <button data-id="${card.id}"
+                        class="btnModiffer flex items-center border p-1 px-2 rounded-lg border-gray-600"><span class="material-symbols-outlined">edit_square</span> Modifier</button>
+                        <button data-id="${card.id}"
+                        class="delete flex items-center border p-1 px-2 rounded-lg border-gray-600 "><span class="material-symbols-outlined">delete</span></button>
                     </div>
                 </div>
             </div>

@@ -1,16 +1,19 @@
-import { sauvguarder } from "./storage.js"
+import { renderPlantes } from "./render.js";
+import { sauvguarder, sauvguarderId } from "./storage.js"
 
 const donnesLocalstorage = JSON.parse(localStorage.getItem("plantesData"))
 console.log("donnnes:", donnesLocalstorage)
+
+let fakeId = null;
 
 export function formAjoute() {
     const ajoutePlante = document.getElementById("ajoute-plante")
     ajoutePlante.addEventListener("click", Event => {
         const body = document.querySelector("body")
-        const form = document.createElement("form")
-        form.id = "form-AJO-MODIF"
-        form.className = "fixed z-3 inset-0 flex flex-col gap-4 w-full h-[100dvh] bg-green-100 border border-green-950 rounded-lg p-4 text-gray-900 overflow-y-auto md:inset-auto md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:w-[80%] md:max-w-3xl md:h-auto md:max-h-[85vh] md:rounded-lg"
-        form.innerHTML = `
+        const form1 = document.createElement("form")
+        form1.id = "form-AJO-MODIF"
+        form1.className = "fixed z-3 inset-0 flex flex-col gap-4 w-full h-[100dvh] bg-green-100 border border-green-950 rounded-lg p-4 text-gray-900 overflow-y-auto md:inset-auto md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:w-[80%] md:max-w-3xl md:h-auto md:max-h-[85vh] md:rounded-lg"
+        form1.innerHTML = `
         <h2 class="text-lg font-bold flex gap-1"><img src="assets/image/plus.svg" alt="add">Ajouter une plante</h2>
         <hr class="text-gray-300/50 m-2">
         <div class="flex flex-col gap-2 md:flex-row">
@@ -79,6 +82,7 @@ export function formAjoute() {
             class="border border-gray-400 bg-green-200 rounded-lg p-1.5">
             <p class="alertURLImg text-red-700"></p>
         </div>
+        <p id="statusOperation" class="none text-green-600 border border-green-500 rounded-lg"></p>
         <hr class="text-gray-300/50 m-2">
         <div class="flex gap-2">
             <button id="AnnulerForm"
@@ -88,21 +92,33 @@ export function formAjoute() {
             class="flex flex-1 bg-amber-700 p-1.5 rounded-lg font-semibold items-center justify-center text-green-50 cursor-pointer hover:bg-green-900">Enregestrer</button>
         </div>
         `
-        body.appendChild(form)
+        body.appendChild(form1)
         replisSelectFom()
 
         const annuler = document.getElementById("AnnulerForm")
         annuler.addEventListener("click", e => {
             e.preventDefault()
-            form.remove()
+            form1.remove()
         });
 
-        form.addEventListener('submit', event => {
+        form1.addEventListener('submit', event => {
             event.preventDefault()
-            validationFOrm()
+
+            if (validationFOrm() === false) return;
+
             const newPlate = recuperationObjet()
+
             donnesLocalstorage.push(newPlate)
+
+            renderPlantes(donnesLocalstorage)
             sauvguarder(donnesLocalstorage)
+            const statusOperation = document.getElementById('statusOperation')
+            statusOperation.textContent = "Element a ete ajoute avec succes"
+            setTimeout(() => {
+                console.log("test")
+                statusOperation.textContent = ""
+            }, 3000)
+            form1.reset()
             console.log(newPlate)
         })
     })
@@ -124,6 +140,7 @@ function validationFOrm() {
 
     if (!regexName.test(name.value)) {
         alertName.textContent = "Le nom doit contient plus de 2 caracteres"
+        return false
     }
     else {
         alertName.textContent = ""
@@ -135,7 +152,7 @@ function validationFOrm() {
 
     if (!regexscientifiaueName.test(scientificName.value)) {
         alertscientifiqueNameForm.textContent = "Le nom doit contient plus de 2 caracteres"
-        return
+        return false
     }
     else {
         alertscientifiqueNameForm.textContent = ""
@@ -144,7 +161,7 @@ function validationFOrm() {
     const alertCategorieForm = document.querySelector(".alertCategorieForm")
     if (category.value === "") {
         alertCategorieForm.textContent = "Veuillez selectionner une catégorie"
-        return
+        return false
     }
     else {
         alertCategorieForm.textContent = ""
@@ -153,7 +170,7 @@ function validationFOrm() {
     const alertexpositionForm = document.querySelector(".alertexpositionForm")
     if (exposition.value === "") {
         alertexpositionForm.textContent = "Veuillez selectionner une exposition"
-        return
+        return false
     }
     else {
         alertexpositionForm.textContent = ""
@@ -162,7 +179,7 @@ function validationFOrm() {
     const alertwateringForm = document.querySelector(".alertwateringForm")
     if (watering.value === "") {
         alertwateringForm.textContent = "Veuillez selectionner une watering"
-        return
+        return false
     }
     else {
         alertwateringForm.textContent = ""
@@ -171,9 +188,9 @@ function validationFOrm() {
     //la quantite number deja;
 
     const alertprixForm = document.querySelector(".alertprixForm")
-    if (quantity.value === "") {
+    if (price.value === "") {
         alertprixForm.textContent = "Veuillez saisir un prix"
-        return
+        return false
     }
     else {
         alertprixForm.textContent = ""
@@ -183,12 +200,12 @@ function validationFOrm() {
     const alertURLImg = document.querySelector(".alertURLImg")
     if (image.value === "" || !regexURLimg.test(image.value)) {
         alertURLImg.textContent = "Veuillez entre un URL image"
-        return
+        return false
     }
     else {
         alertURLImg.textContent = ""
     }
-
+    const form = document.getElementById("form-AJO-MODIF")
 }
 
 //recuperation plant
@@ -203,9 +220,22 @@ export function recuperationObjet() {
     const price = document.getElementById("prixForm").value.trim()
     const image = document.getElementById("URLImg-form").value.trim()
 
+<<<<<<< Updated upstream
+=======
+    let newId = null
+    if (fakeId === null) {
+        const nmbr = JSON.parse(localStorage.getItem("saveId"))
+        sauvguarderId(nmbr + 1)
+        newId = `plt-${nmbr + 1}`
+        console.log(newId)
+    }
+    else {
+        newId = fakeId;
+    }
 
+>>>>>>> Stashed changes
     const objet = {
-        //"id": "plt-006",
+        id: newId,
         name: name,
         scientificName: scientificName,
         category: category,
@@ -216,12 +246,13 @@ export function recuperationObjet() {
         image: image
     }
 
-    if (name === "" || scientificName === "" || category === "" || exposition === "" || watering === "" || quantity === "" || price === "" || image === "") {
-        return
+
+    if (objet.id === null || objet.name === "" || objet.scientificName === "" || objet.category === "" || objet.exposition === "" || objet.watering === "" || objet.quantity === "" || objet.price === "" || objet.image === "") {
+        return false
     }
+    console.log(objet)
     return objet
 }
-
 
 function replisSelectFom() {
     const category = document.getElementById("CategorieForm")
@@ -243,7 +274,7 @@ function replisSelectFom() {
         return Element.exposition
     })
     const expos = new Set(option2)
-    cat.forEach(Element => {
+    expos.forEach(Element => {
         const option = document.createElement("option")
         option.value = Element
         option.textContent = Element
@@ -251,7 +282,7 @@ function replisSelectFom() {
     })
 
     const option3 = donnesLocalstorage.map(Element => {
-        return Element.exposition
+        return Element.watering
     })
     const water = new Set(option3)
     water.forEach(Element => {
@@ -260,4 +291,161 @@ function replisSelectFom() {
         option.textContent = Element
         watering.appendChild(option)
     })
+<<<<<<< Updated upstream
 }
+=======
+}
+
+function replisageForModif(card) {
+    document.getElementById("nameFormAjoute").value = card.name
+    document.getElementById('scientifiqueNameForm').value = card.scientificName
+    document.getElementById("CategorieForm").value = card.category
+    document.getElementById("expositionForm").value = card.exposition
+    document.getElementById("wateringForm").value = card.watering
+    document.getElementById("quentiteForm").value = card.quantity
+    document.getElementById("prixForm").value = card.price
+    document.getElementById("URLImg-form").value = card.image
+}
+
+//modification
+
+function modifier() {
+    const container = document.getElementById("container")
+    container.addEventListener('click', event => {
+        const btnModifier = event.target.closest(".btnModiffer")
+        if (btnModifier) {
+            const id = btnModifier.dataset.id
+
+            fakeId = id
+
+            const card = donnesLocalstorage.find(Element => {
+                return Element.id === id
+            })
+            console.log("card sibli:", card)
+            const body = document.querySelector("body")
+            const form2 = document.createElement("form")
+            form2.id = "form-MODIF"
+            form2.className = "fixed z-3 inset-0 flex flex-col gap-4 w-full h-[100dvh] bg-green-100 border border-green-950 rounded-lg p-4 text-gray-900 overflow-y-auto md:inset-auto md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:w-[80%] md:max-w-3xl md:h-auto md:max-h-[85vh] md:rounded-lg"
+            form2.innerHTML = `
+        <h2 class="text-lg font-bold flex gap-1"><img src="assets/image/plus.svg" alt="add">Modification d'une plante</h2>
+        <hr class="text-gray-300/50 m-2">
+        <div class="flex flex-col gap-2 md:flex-row">
+            <div class="flex flex-col flex-1">
+                <label for="nameFormAjoute" class="font-semibold">Nom commun :</label>
+                <input type="text" name="nameFormAjoute" id="nameFormAjoute" 
+                class="border border-gray-400 bg-green-200 rounded-lg p-1.5"
+                placeholder="Ex: Menthe Verte">
+                <p class="alertName text-red-700"></p>
+            </div>
+            <div class="flex flex-col flex-1">
+                <label for="scientifiqueNameForm" class="font-semibold">Nom scientifique :</label>
+                <input type="text" name="scientifiqueNameForm" id="scientifiqueNameForm"
+                class="border border-gray-400 bg-green-200 rounded-lg p-1.5"
+                placeholder="scientific Name">
+                <p class="alertscientifiqueNameForm text-red-700"></p>
+            </div>
+        </div>
+
+        <div class="flex flex-col gap-2 md:flex-row">
+            <div class="flex flex-col flex-1">
+                <label for="CategorieForm" class="font-semibold">Catégorie :</label>
+                <select name="CategorieForm" id="CategorieForm" 
+                class="border border-gray-400 bg-green-200 rounded-lg p-1.5">
+                    <option value="">Selectionner...</option>
+                </select>
+                <p class="alertCategorieForm text-red-700"></p>
+            </div>
+            <div class="flex flex-col flex-1">
+                <label for="expositionForm" class="font-semibold">Exposition :</label>
+                <select name="expositionForm" id="expositionForm"
+                class="border border-gray-400 bg-green-200 rounded-lg p-1.5">
+                    <option value="">Selectionner...</option>
+                </select>
+                <p class="alertexpositionForm text-red-700"></p>
+            </div>
+        </div>
+        <div class="flex flex-col flex-1">
+            <label for="wateringForm" class="font-semibold">Besoin en arrosage :</label>
+            <select name="wateringForm" id="wateringForm"
+            class="border border-gray-400 bg-green-200 rounded-lg p-1.5">
+                <option value="">Selectionner...</option>
+            </select>
+            <p class="alertwateringForm text-red-700"></p>
+        </div>
+        <div class="flex flex-col gap-2 md:flex-row">
+            <div class="flex flex-col flex-1">
+                <label for="quentiteForm" class="font-semibold">Quantité en stock :</label>
+                <input type="number" name="quentiteForm" id="quentiteForm"
+                min="0"
+                class="border border-gray-400 bg-green-200 rounded-lg p-1.5">
+                <p class="alertquentiteForm text-red-700"></p>
+            </div>
+            <div class="flex flex-col flex-1">
+                <label for="prixForm" class="font-semibold">Quantité en stock :</label>
+                <input type="text" name="prixForm" id="prixForm"
+                placeholder=""
+                class="border border-gray-400 bg-green-200 rounded-lg p-1.5">
+                <p class="alertprixForm text-red-700"></p>
+            </div>
+        </div>
+        <div class="flex flex-col flex-1">
+            <label for="URLImg-form" class="font-semibold">URL de l'image :</label>
+            <input type="text" name="URLImg-form" id="URLImg-form"
+            placeholder="https://images.unsplash.com/..."
+            class="border border-gray-400 bg-green-200 rounded-lg p-1.5">
+            <p class="alertURLImg text-red-700"></p>
+        </div>
+        <p id="statusOperation" class=" text-green-600 border border-green-500 rounded-lg"></p>
+        <hr class="text-gray-300/50 m-2">
+        <div class="flex gap-2">
+            <button id="AnnulerForm"
+            class="flex border px-6 text-gray-900 p-1.5 rounded-lg font-semibold items-center justify-center cursor-pointer hover:bg-green-300">Annuler</button>
+            <button id="EnregestrerForm"
+            type="submit"
+            class="flex flex-1 bg-amber-700 p-1.5 rounded-lg font-semibold items-center justify-center text-green-50 cursor-pointer hover:bg-green-900">Enregestrer</button>
+        </div>
+        `
+            body.appendChild(form2)
+            replisSelectFom()
+
+            const annuler = document.getElementById("AnnulerForm")
+            annuler.addEventListener("click", e => {
+                e.preventDefault()
+                form2.remove()
+            });
+            replisageForModif(card)
+
+            form2.addEventListener("submit", event => {
+                event.preventDefault()
+                const cardModifier = recuperationObjet()
+                console.log(cardModifier)
+                if (cardModifier) {
+                    const newDonnesModif = donnesLocalstorage.map(Element => {
+                        if (Element.id === fakeId) {
+                            console.log("entre")
+                            return cardModifier
+                        }
+                        else {
+                            console.log("entre2")
+                            return Element
+                        }
+                    })
+                    form2.reset()
+
+                    const statusOperation = document.getElementById('statusOperation')
+                    statusOperation.textContent = "Modification ajoute avec succes"
+                    setTimeout(() => {
+                        console.log("test")
+
+                        statusOperation.textContent = ""
+                    }, 3000)
+                    renderPlantes(newDonnesModif)
+                    sauvguarder(newDonnesModif)
+                }
+            })
+        }
+    })
+}
+modifier()
+
+>>>>>>> Stashed changes

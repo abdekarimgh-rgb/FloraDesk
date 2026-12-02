@@ -1,4 +1,5 @@
-import { getPlantes } from "./plantes.js"
+
+import { sauvguarder } from "./storage.js"
 export function renderPlantes(data) {
     const container = document.getElementById("container")
     const cards = data.map(card=>{
@@ -36,9 +37,9 @@ export function renderPlantes(data) {
                     </div>
                     <div class="flex gap-1 text-gray-800">
                         <button data-id="${card.id}"
-                        class="btnModiffer flex items-center border p-1 px-2 rounded-lg border-gray-600"><span class="material-symbols-outlined">edit_square</span> Modifier</button>
+                        class="btnModiffer flex items-center border p-1 px-2 rounded-lg border-gray-600 cursor-pointer hover:bg-green-500"><span class="material-symbols-outlined">edit_square</span> Modifier</button>
                         <button data-id="${card.id}"
-                        class="delete flex items-center border p-1 px-2 rounded-lg border-gray-600 "><span class="material-symbols-outlined">delete</span></button>
+                        class="delete flex items-center border p-1 px-2 rounded-lg border-gray-600 cursor-pointer hover:bg-red-500"><span class="material-symbols-outlined">delete</span></button>
                     </div>
                 </div>
             </div>
@@ -50,5 +51,19 @@ export function renderPlantes(data) {
     container.innerHTML = cards.join("")
 }
 
-const data = await getPlantes()
-renderPlantes(data)
+// supprission
+
+export function suppression(){
+    const container = document.getElementById("container")
+    container.addEventListener("click", event =>{
+        const plantSibling = event.target.closest('.delete')
+        const id = plantSibling.dataset.id
+        
+        const donnesLocalStorage = JSON.parse(localStorage.getItem("plantesData"))
+        
+        const position = donnesLocalStorage.findIndex(Element=> Element.id === id )
+        donnesLocalStorage.splice(position, 1)
+        sauvguarder(donnesLocalStorage)
+        renderPlantes(donnesLocalStorage)
+    })
+}

@@ -427,7 +427,7 @@ export function modifier() {
                         }
                     })
                     form2.reset()
-
+                    fakeId = null;
                     const statusOperation = document.getElementById('statusOperation')
                     statusOperation.textContent = "Modification ajoute avec succes"
                     setTimeout(() => {

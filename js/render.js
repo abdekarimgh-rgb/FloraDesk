@@ -3,11 +3,11 @@ export function renderPlantes(data) {
     const container = document.getElementById("container")
     const cards = data.map(card=>{
         return`
-                <article id="${card.id}" class="plantCard rounded-xl bg-green-50 shadow-xl hover:shadow-amber-950">
+                <article id="${card.id}" class="plantCard relative rounded-xl bg-green-50 shadow-xl hover:shadow-amber-950">
             <div class="relative overflow-hidden w-full h-44">
                 <img src="${card.image}"
                     alt="${card.scientificName}" class="rounded-xl h-full w-full object-cover">
-                <span class="categorieCard absolute bg-green-600/50 rounded-lg px-2 top-4 left-4 text-gray-800">${card.category}</span>
+                <span class="categorieCard absolute bg-green-600/50 rounded-lg px-2 top-4 left-4 text-gray-100">${card.category}</span>
             </div>
             <div class="p-4 text-gray-900">
                 <div>
@@ -27,6 +27,7 @@ export function renderPlantes(data) {
                         <p class="font-semibold text-gray-600">Prix unitaire</p>
                         <span class="Prix text-green-900 font-bold">${card.price},00 DH</span>
                     </div>
+                    <span class="badgeCritique absolute top-4 right-4 hidden text-green-100 bg-red-700/80 rounded-lg text-center flex items-center px-2"><span class="material-symbols-outlined">error</span>critique</span>
                 </div>
                 <hr class="text-green-600 m-4">
                 <div class="flex justify-between">
@@ -48,6 +49,7 @@ export function renderPlantes(data) {
     })
     container.innerHTML = ""
     container.innerHTML = cards.join("")
+    badgeCritique(data)
 }
 
 // supprission
@@ -65,5 +67,18 @@ export function suppression(){
         donnesLocalStorage.splice(position, 1)
         sauvguarder(donnesLocalStorage)
         renderPlantes(donnesLocalStorage)
+    })
+}
+
+function badgeCritique(data){
+    data.forEach(Element =>{
+        const card = document.getElementById(Element.id)
+        const badge = card.querySelector(".badgeCritique")
+        if(Element.quantity <= 5){ 
+            badge.classList.remove("hidden")
+        }
+        else{
+            badge.classList.add("hidden")
+        }
     })
 }

@@ -13,13 +13,12 @@ export async function getWeather(city) {
         }
 
         const data = await response.json()
-        if (data.results.length === 0 || !data.results) {
+        if (!data.results || data.results.length === 0) {
+            status.textContent = "Ville Introvable...!"
+            status.className = "text-red-700 font-bold"
             throw new Error("ville introvable")
         }
-
-        console.log("data :", data.results)
         const result = data.results[0]
-
         const latitude = result.latitude
         const longitude = result.longitude
 
@@ -42,7 +41,6 @@ export async function getWeather(city) {
 export function sershVilleMeteo() {
     const searchMeteo = document.getElementById("searchMeteo")
     const Actualiser = document.getElementById("Actualiser")
-    const weather = document.getElementById("weather")
 
     Actualiser.addEventListener("click", async event => {
         const city = searchMeteo.value.toLowerCase().trim()
@@ -54,9 +52,8 @@ export function sershVilleMeteo() {
         const temperature = current.temperature_2m
         const vent = current.wind_speed_10m
         const precipitation = current.precipitation
-        const code = current.weather_code
 
-            conseilEntretien(precipitation, temperature)
+        conseilEntretien(precipitation, temperature)
 
         document.getElementById("ville").textContent = city.toUpperCase()
         document.getElementById("temperature").textContent= `${temperature} °C`

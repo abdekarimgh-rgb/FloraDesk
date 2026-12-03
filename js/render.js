@@ -1,6 +1,17 @@
 import { sauvguarder } from "./storage.js"
 export function renderPlantes(data) {
     const container = document.getElementById("container")
+    if(data.length === 0){
+        container.innerHTML = `
+         <div class="col-span-full flex flex-col items-center p-8 text-2xl text-gray-700 border rounded-xl text-center">
+            <h2 class="font-bold text-xl">
+                <i>Votre inventaire est vide</i>
+            </h2>
+            <p class="text-lg"> inventaire est vide</p>
+        </div>
+        `
+        return
+    }
     const cards = data.map(card => {
         return `
                 <article id="${card.id}" class="plantCard relative rounded-xl bg-green-50 shadow-lg hover:scale-101 hover:shadow-amber-950">

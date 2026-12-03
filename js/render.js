@@ -1,8 +1,8 @@
 import { sauvguarder } from "./storage.js"
 export function renderPlantes(data) {
     const container = document.getElementById("container")
-    const cards = data.map(card=>{
-        return`
+    const cards = data.map(card => {
+        return `
                 <article id="${card.id}" class="plantCard relative rounded-xl bg-green-50 shadow-lg hover:scale-101 hover:shadow-amber-950">
             <div class="relative overflow-hidden w-full h-44">
                 <img src="${card.image}"
@@ -50,16 +50,17 @@ export function renderPlantes(data) {
 
 // supprission
 
-export function suppression(){
+export function suppression() {
     const container = document.getElementById("container")
-    container.addEventListener("click", event =>{
+    container.addEventListener("click", event => {
+        if(!confirm("Voulez-vous supprimer cet élément ?")) return
         const plantSibling = event.target.closest('.delete')
-        if(!plantSibling) return;
+        if (!plantSibling) return;
         const id = plantSibling.dataset.id
-        console.log("suppression:", id)
+        
         const donnesLocalStorage = JSON.parse(localStorage.getItem("plantesData"))
         
-        const position = donnesLocalStorage.findIndex(Element=> Element.id === id )
+        const position = donnesLocalStorage.findIndex(Element => Element.id === id)
         donnesLocalStorage.splice(position, 1)
         statistique(donnesLocalStorage)
         sauvguarder(donnesLocalStorage)
@@ -67,44 +68,44 @@ export function suppression(){
     })
 }
 
-function badgeCritique(data){
-    data.forEach(Element =>{
+function badgeCritique(data) {
+    data.forEach(Element => {
         const card = document.getElementById(Element.id)
         const badge = card.querySelector(".badgeCritique")
-        if(Element.quantity <= 5){ 
+        if (Element.quantity <= 5) {
             badge.classList.remove("hidden")
         }
-        else{
+        else {
             badge.classList.add("hidden")
         }
     })
     const criticalBanner = document.getElementById("criticalBanner")
-    let plantesCritique = data.reduce((total, Q)=>{
-        if(Q.quantity <= 5){
-            return total+1
+    let plantesCritique = data.reduce((total, Q) => {
+        if (Q.quantity <= 5) {
+            return total + 1
         }
         return total
-    },0)
+    }, 0)
     criticalBanner.textContent = `${plantesCritique} plantes en stock critique (quantité < 6)`
 }
 
-export function statistique(data){
+export function statistique(data) {
     const References = document.getElementById("References")
     const QteTotale = document.getElementById("Qte-totale")
     const ValeurTotale = document.getElementById("Valeur-totale")
 
-    let referNumber = data.reduce((totale, element)=>{
-        return totale + 1
-    },0)
+    let referNumber = data.reduce((totale, element) => {
+            return totale + 1
+    }, 0)
 
-    let Qte = data.reduce((totale, element)=>{
+    let Qte = data.reduce((totale, element) => {
         return totale + Number(element.quantity)
-    },0)
+    }, 0)
 
-    let chiffreAffaire = data.reduce((totale, element)=>{
-        return totale + Number(element.price)
-    },0)
-    console.log(referNumber, Qte, chiffreAffaire)
+    let chiffreAffaire = data.reduce((totale, element) => {
+        return totale + Number(element.price) * Number(element.quantity)
+    }, 0)
+    
     References.textContent = referNumber
     QteTotale.textContent = Qte
     ValeurTotale.textContent = chiffreAffaire

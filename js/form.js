@@ -105,7 +105,7 @@ export function formAjoute() {
         const annuler = document.getElementById("AnnulerForm")
         annuler.addEventListener("click", e => {
             e.preventDefault()
-            form1.remove()
+            parentForm.remove()
         });
 
         form1.addEventListener('submit', event => {

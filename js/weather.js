@@ -56,10 +56,30 @@ export function sershVilleMeteo() {
         const precipitation = current.precipitation
         const code = current.weather_code
 
+            conseilEntretien(precipitation, temperature)
+
         document.getElementById("ville").textContent = city.toUpperCase()
         document.getElementById("temperature").textContent= `${temperature} °C`
         document.getElementById("status").textContent = ""
         document.getElementById("vent").textContent = `💨 Vent :${vent}km/h`
         document.getElementById("Precip").textContent = `💧 Précip. :${precipitation} mm`}
     })
+}
+
+function conseilEntretien(precipitation, temperature){
+    const conseilMeteo = document.getElementById("conseilMeteo")
+
+    if(precipitation >= 1){
+        conseilEntretien.textContent = "Risque de pluie : réduire l'arrosage extérieur"
+    }
+    else if(temperature >= 35){
+        conseilEntretien.textContent = "Forte chaleur : surveiller l'hydratation des plantes."
+    }
+    else if(temperature >= 30){
+        conseilEntretien.textContent = "temperature élevée: vérifier régulièrement l'humidité du sol."
+    }
+    else{
+        conseilMeteo.textContent = "météo favorable."
+    }
+    
 }

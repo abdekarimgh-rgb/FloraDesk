@@ -27,8 +27,6 @@ export async function getWeather(city) {
             throw new Error("Error fetch res metéo :", resMetio.status)
         }
         const meteo = await resMetio.json()
-        console.log("resMetio:", resMetio)
-        console.log("meteo :", meteo)
         return meteo
 
     } catch (error) {

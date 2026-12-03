@@ -1,9 +1,6 @@
 import { renderPlantes, statistique } from "./render.js";
 import { sauvguarder, sauvguarderId } from "./storage.js"
 
-//const donnesLocalstorage = JSON.parse(localStorage.getItem("plantesData"))
-//console.log("donnnes:", donnesLocalstorage)
-
 let fakeId = null;
 
 export function formAjoute() {
@@ -110,7 +107,6 @@ export function formAjoute() {
 
         form1.addEventListener('submit', event => {
             event.preventDefault()
-            console.log("test test")
             if (validationFOrm() === false) return;
 
             const newPlate = recuperationObjet()
@@ -119,14 +115,13 @@ export function formAjoute() {
             statistique(donnesLocalstorage)
             renderPlantes(donnesLocalstorage)
             sauvguarder(donnesLocalstorage)
+
             const statusOperation = document.getElementById('statusOperation')
             statusOperation.textContent = "Element a ete ajoute avec succes"
             setTimeout(() => {
-                console.log("test")
                 statusOperation.textContent = ""
             }, 3000)
             form1.reset()
-            console.log(newPlate)
         })
     })
 }
@@ -232,7 +227,6 @@ export function recuperationObjet() {
         const nmbr = JSON.parse(localStorage.getItem("saveId"))
         sauvguarderId(nmbr + 1)
         newId = `plt-${nmbr + 1}`
-        console.log(newId)
     }
     else {
         newId = fakeId;
@@ -331,7 +325,7 @@ export function modifier() {
             parentForm.className = "fixed inset-0 z-50 bg-black/50 flex items-center justify-center"
             const form2 = document.createElement("form")
             form2.id = "form-MODIF"
-            form2.className = " z-3 inset-0 flex flex-col gap-4 w-full h-[100dvh] bg-green-100 border border-green-950 rounded-lg p-4 text-gray-900 overflow-y-auto  md:w-[80%] md:max-w-3xl md:h-auto md:max-h-[85vh] md:rounded-lg"
+            form2.className = " z-3 inset-0 flex flex-col gap-4 w-full h-[100dvh] bg-green-100 border border-green-950 rounded-lg p-4 text-gray-900 overflow-y-auto  md:w-[80%] md:max-w-3xl md:h-auto md:max-h-[85vh]"
             form2.innerHTML = `
         <h2 class="text-lg font-bold flex gap-1"><img src="assets/image/plus.svg" alt="add">Modification d'une plante</h2>
         <hr class="text-gray-300/50 m-2">
@@ -434,11 +428,9 @@ export function modifier() {
                 if (cardModifier) {
                     const newDonnesModif = donnesLocalstorage.map(Element => {
                         if (Element.id === fakeId) {
-                            console.log("entre")
                             return cardModifier
                         }
                         else {
-                            console.log("entre2")
                             return Element
                         }
                     })
@@ -447,7 +439,6 @@ export function modifier() {
                     const statusOperation = document.getElementById('statusOperation')
                     statusOperation.textContent = "Modification ajoute avec succes"
                     setTimeout(() => {
-                        console.log("test")
 
                         statusOperation.textContent = ""
                     }, 3000)

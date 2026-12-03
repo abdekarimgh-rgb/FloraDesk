@@ -53,9 +53,9 @@ export function renderPlantes(data) {
 export function suppression() {
     const container = document.getElementById("container")
     container.addEventListener("click", event => {
-        if(!confirm("Voulez-vous supprimer cet élément ?")) return
         const plantSibling = event.target.closest('.delete')
         if (!plantSibling) return;
+        if(!confirm("Voulez-vous supprimer cet élément ?")) return
         const id = plantSibling.dataset.id
         
         const donnesLocalStorage = JSON.parse(localStorage.getItem("plantesData"))

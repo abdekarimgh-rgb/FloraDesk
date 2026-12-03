@@ -7,7 +7,7 @@ function remplisFilter() {
     })
     const categories = document.getElementById("categories")
     const cat = new Set(option1)
-    console.log(cat)
+    
     cat.forEach(Element => {
         const option = document.createElement("option")
         option.value = Element

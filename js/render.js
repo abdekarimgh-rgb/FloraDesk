@@ -3,7 +3,7 @@ export function renderPlantes(data) {
     const container = document.getElementById("container")
     const cards = data.map(card=>{
         return`
-                <article id="${card.id}" class="plantCard relative rounded-xl bg-green-50 shadow-xl hover:shadow-amber-950">
+                <article id="${card.id}" class="plantCard relative rounded-xl bg-green-50 shadow-lg hover:scale-101 hover:shadow-amber-950">
             <div class="relative overflow-hidden w-full h-44">
                 <img src="${card.image}"
                     alt="${card.scientificName}" class="rounded-xl h-full w-full object-cover">
@@ -31,11 +31,7 @@ export function renderPlantes(data) {
                 </div>
                 <hr class="text-green-600 m-4">
                 <div class="flex justify-between">
-                    <div>
-                        <button class="border px-3 py-1 rounded-lg bg-green-500/30 cursor-pointer">+</button>
-                        <button class="border px-3.5 py-1 rounded-lg bg-green-500/30 cursor-pointer">-</button>
-                    </div>
-                    <div class="flex gap-1 text-gray-800">
+                    <div class="flex gap-1 text-gray-800 w-full">
                         <button data-id="${card.id}"
                         class="btnModiffer flex items-center border p-1 px-2 rounded-lg border-gray-600 cursor-pointer hover:bg-green-500"><span class="material-symbols-outlined">edit_square</span> Modifier</button>
                         <button data-id="${card.id}"

@@ -19,11 +19,10 @@
 </head>
 
 <body class="bg-green-200 flex flex-col gap-4">
-    <header class="bg-green-800 h-14 flex items-center justify-between px-4">
+    <header class="bg-green-300 shadow-sm shadow-gray-300 h-14 flex items-center justify-between px-4">
         <div>
             <img src="assets/image/logo- svg.svg" alt="logo FloraDesk" class="h-16">
         </div>
-        <button class="bg-amber-200 rounded-sm cursor-pointer"><img src="assets/image/menu-svg.svg" alt=""></button>
     </header>
     <main class="mx-2 md:px-10">
         <section class="mx-2 my-4 flex flex-col justify-between gap-2 md:flex-row">
@@ -36,29 +35,29 @@
                     src="assets/image/plus.svg" alt="add">Ajouter une plante</button>
         </section>
 
-        <section class="flex flex-col gap-2 mt-6 justify-between md:flex-row">
+        <section class="flex flex-col gap-2 mt-6 justify-between text-slate-800 md:flex-row">
 
-            <div class="flex bg-green-50 rounded-lg border-green-200 shadow-2xs items-center mx-1 gap-1.5 p-2 flex-1">
+            <div class="flex bg-green-50 rounded-lg border-green-200 items-center mx-1 gap-1.5 p-4 flex-1 shadow-sm shadow-green-700">
                 <span class="material-symbols-outlined text-amber-600">auto_awesome</span>
                 <div>
-                    <p class="text-slate-900">Références</p>
-                    <span id="References" class="font-semibold">0</span>
+                    <p class=" text-2xl font-semibold">Références</p>
+                    <span id="References" class="font-extrabold text-3xl">0</span>
                 </div>
             </div>
 
-            <div class="flex bg-green-50 rounded-lg border-green-200 shadow-2xs items-center mx-1 gap-1.5 p-2 flex-1">
+            <div class="flex bg-green-50 rounded-lg border-green-200 items-center mx-1 gap-1.5 p-4 flex-1 shadow-sm shadow-green-700">
                 <span class="material-symbols-outlined text-amber-600">deployed_code</span>
                 <div>
-                    <p class="text-slate-900">Qté totale en stock</p>
-                    <span id="Qte-totale" class="font-semibold">0</span>
+                    <p class=" text-2xl font-semibold">Qté totale en stock</p>
+                    <span id="Qte-totale" class="font-extrabold text-3xl">0</span>
                 </div>
             </div>
 
-            <div class="flex bg-green-50 rounded-lg border-green-200 shadow-2xs items-center mx-1 gap-1.5 p-2 flex-1">
+            <div class="flex bg-green-50 rounded-lg border-green-200 items-center mx-1 gap-1.5 p-4 flex-1 shadow-sm shadow-green-700">
                 <span class="material-symbols-outlined text-amber-600">monetization_on</span>
                 <div>
-                    <p class="text-slate-900">Valeur totale (MAD)</p>
-                    <span id="Valeur-totale" class="font-semibold">0</span>
+                    <p class=" text-2xl font-semibold">Valeur totale (MAD)</p>
+                    <span id="Valeur-totale" class="font-extrabold text-3xl">0</span>
                 </div>
             </div>
         </section>
@@ -68,7 +67,7 @@
             <p id="criticalBanner">0 plantes en stock critique (quantité < 6)</p>
         </div>
 
-        <section class="bg-green-50 rounded-lg shadow-gray-300 mt-6 pb-2">
+        <section class="bg-green-50 rounded-lg mt-6 pb-2 shadow-sm shadow-green-700">
             <div class="p-2">
                 <h2 class="text-lg font-bold flex gap-2 items-center text-gray-900 my-3"><span
                         class="material-symbols-outlined text-blue-400">cloud</span> Prévisions Météo & Conseils
@@ -101,19 +100,19 @@
             </section>
         </section>
 
-        <section class="bg-green-50 rounded-lg p-2 mt-6">
+        <section class="bg-green-50 rounded-lg p-2 mt-6 shadow-sm shadow-green-700">
             <div class="flex flex-col gap-1 md:flex-row">
                 <label for="searchName"></label>
                 <input type="search" name="searchName" id="searchName" placeholder="Rechercher par nom..."
-                    class="bg-green-200 rounded-lg border border-green-800 shadow-green-900 w-full p-2 text-gray-500 outline-0 outline-green-900 hover:outline-1 ">
+                    class="bg-green-200 rounded-lg border border-green-800 shadow-green-900 w-full p-2 text-gray-500 outline-0 outline-green-900 hover:outline-1 md:flex-2">
                 <label for="categories"></label>
                 <select name="categories" id="categories" area-placeholder="Catégories..."
-                    class="bg-green-200 rounded-lg border border-green-800 shadow-green-900 w-full p-2 text-gray-500 outline-0 outline-green-900 hover:outline-1 ">
+                    class="bg-green-200 rounded-lg border border-green-800 shadow-green-900 w-full p-2 text-gray-500 outline-0 outline-green-900 hover:outline-1 md:flex-1">
                     <option value="Tous">Touts les categories</option>
                 </select>
                 <label for="trie"></label>
                 <select name="trie" id="trie"
-                    class="bg-green-200 rounded-lg border border-green-800 shadow-green-900 w-full p-2 text-gray-500 outline-0 outline-green-900 hover:outline-1 ">
+                    class="bg-green-200 rounded-lg border border-green-800 shadow-green-900 w-full p-2 text-gray-500 outline-0 outline-green-900 hover:outline-1 md:flex-1">
                     <option value="A-Z">A-Z</option>
                     <option value="Z-A">Z-A</option>
                     <option value="prix croissant">prix croissant</option>
@@ -128,7 +127,7 @@
                 <span>Uniquement stock critique (inferieur 5)</span>
             </div>
         </section>
-        <section id="container" class="grid grid-cols-1 gap-2 my-4 md:grid-cols-2 lg:grid-cols-3">
+        <section id="container" class="grid grid-cols-1 gap-4 my-4 md:grid-cols-2 lg:grid-cols-3">
             <!-- replis par dom -->
 
         </section>

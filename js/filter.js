@@ -17,16 +17,17 @@ function remplisFilter() {
 }
 
 
-export function filter(data) {
+export function filter() {
     remplisFilter()
     const searchName = document.getElementById("searchName")
     const categories = document.getElementById("categories")
 
     function apliqueFilter() {
 
+        const donnesLocaleStorage = JSON.parse(localStorage.getItem("plantesData"))
         const sershValue = searchName.value.toLowerCase().trim()
 
-        const filterValue = data.filter(Element => {
+        const filterValue = donnesLocaleStorage.filter(Element => {
             const sersh = Element.name.toLowerCase().includes(sershValue)
             const filter = categories.value === "Tous" || Element.category === categories.value
             return sersh && filter

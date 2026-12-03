@@ -1,18 +1,24 @@
 import { renderPlantes, statistique } from "./render.js";
 import { sauvguarder, sauvguarderId } from "./storage.js"
 
-const donnesLocalstorage = JSON.parse(localStorage.getItem("plantesData"))
-console.log("donnnes:", donnesLocalstorage)
+//const donnesLocalstorage = JSON.parse(localStorage.getItem("plantesData"))
+//console.log("donnnes:", donnesLocalstorage)
 
 let fakeId = null;
 
 export function formAjoute() {
+
     const ajoutePlante = document.getElementById("ajoute-plante")
     ajoutePlante.addEventListener("click", Event => {
+        const donnesLocalstorage = JSON.parse(localStorage.getItem("plantesData"))
         const body = document.querySelector("body")
+
+        const parentForm = document.createElement("div")
+        parentForm.className = "fixed inset-0 bg-black/50 z-50 flex items-center justify-center"
+
         const form1 = document.createElement("form")
         form1.id = "form-AJO-MODIF"
-        form1.className = "fixed z-3 inset-0 flex flex-col gap-4 w-full h-[100dvh] bg-green-100 border border-green-950 rounded-lg p-4 text-gray-900 overflow-y-auto md:inset-auto md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:w-[80%] md:max-w-3xl md:h-auto md:max-h-[85vh] md:rounded-lg"
+        form1.className = " z-3 inset-0 flex flex-col gap-4 w-full h-[100dvh] bg-green-100 border border-green-950 rounded-lg p-4 text-gray-900 overflow-y-auto md:w-[80%] md:max-w-3xl md:h-auto md:max-h-[85vh] md:rounded-lg"
         form1.innerHTML = `
         <h2 class="text-lg font-bold flex gap-1"><img src="assets/image/plus.svg" alt="add">Ajouter une plante</h2>
         <hr class="text-gray-300/50 m-2">
@@ -68,7 +74,7 @@ export function formAjoute() {
                 <p class="alertquentiteForm text-red-700"></p>
             </div>
             <div class="flex flex-col flex-1">
-                <label for="prixForm" class="font-semibold">Quantité en stock :</label>
+                <label for="prixForm" class="font-semibold">Price :</label>
                 <input type="text" name="prixForm" id="prixForm"
                 placeholder=""
                 class="border border-gray-400 bg-green-200 rounded-lg p-1.5">
@@ -85,14 +91,15 @@ export function formAjoute() {
         <p id="statusOperation" class="none text-green-600 border border-green-500 rounded-lg"></p>
         <hr class="text-gray-300/50 m-2">
         <div class="flex gap-2">
-            <button id="AnnulerForm"
+            <button type="button" id="AnnulerForm"
             class="flex border px-6 text-gray-900 p-1.5 rounded-lg font-semibold items-center justify-center cursor-pointer hover:bg-green-300">Annuler</button>
             <button id="EnregestrerForm"
             type="submit"
             class="flex flex-1 bg-amber-700 p-1.5 rounded-lg font-semibold items-center justify-center text-green-50 cursor-pointer hover:bg-green-900">Enregestrer</button>
         </div>
         `
-        body.appendChild(form1)
+        body.appendChild(parentForm)
+        parentForm.append(form1)
         replisSelectFom()
 
         const annuler = document.getElementById("AnnulerForm")
@@ -103,7 +110,7 @@ export function formAjoute() {
 
         form1.addEventListener('submit', event => {
             event.preventDefault()
-
+            console.log("test test")
             if (validationFOrm() === false) return;
 
             const newPlate = recuperationObjet()
@@ -205,6 +212,7 @@ function validationFOrm() {
     else {
         alertURLImg.textContent = ""
     }
+    return true
 }
 
 //recuperation plant
@@ -250,6 +258,7 @@ export function recuperationObjet() {
 }
 
 function replisSelectFom() {
+    const donnesLocalstorage = JSON.parse(localStorage.getItem("plantesData"))
     const category = document.getElementById("CategorieForm")
     const exposition = document.getElementById("expositionForm")
     const watering = document.getElementById("wateringForm")
@@ -302,8 +311,10 @@ function replisageForModif(card) {
 //modification
 
 export function modifier() {
+    
     const container = document.getElementById("container")
     container.addEventListener('click', event => {
+        const donnesLocalstorage = JSON.parse(localStorage.getItem("plantesData"))
         const btnModifier = event.target.closest(".btnModiffer")
         if (btnModifier) {
             const id = btnModifier.dataset.id
@@ -315,9 +326,12 @@ export function modifier() {
             })
             console.log("card sibli:", card)
             const body = document.querySelector("body")
+
+            const parentForm = document.createElement("div")
+            parentForm.className = "fixed inset-0 z-50 bg-black/50 flex items-center justify-center"
             const form2 = document.createElement("form")
             form2.id = "form-MODIF"
-            form2.className = "fixed z-3 inset-0 flex flex-col gap-4 w-full h-[100dvh] bg-green-100 border border-green-950 rounded-lg p-4 text-gray-900 overflow-y-auto md:inset-auto md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:w-[80%] md:max-w-3xl md:h-auto md:max-h-[85vh] md:rounded-lg"
+            form2.className = " z-3 inset-0 flex flex-col gap-4 w-full h-[100dvh] bg-green-100 border border-green-950 rounded-lg p-4 text-gray-900 overflow-y-auto  md:w-[80%] md:max-w-3xl md:h-auto md:max-h-[85vh] md:rounded-lg"
             form2.innerHTML = `
         <h2 class="text-lg font-bold flex gap-1"><img src="assets/image/plus.svg" alt="add">Modification d'une plante</h2>
         <hr class="text-gray-300/50 m-2">
@@ -373,7 +387,7 @@ export function modifier() {
                 <p class="alertquentiteForm text-red-700"></p>
             </div>
             <div class="flex flex-col flex-1">
-                <label for="prixForm" class="font-semibold">Quantité en stock :</label>
+                <label for="prixForm" class="font-semibold">Price :</label>
                 <input type="text" name="prixForm" id="prixForm"
                 placeholder=""
                 class="border border-gray-400 bg-green-200 rounded-lg p-1.5">
@@ -391,19 +405,21 @@ export function modifier() {
         <hr class="text-gray-300/50 m-2">
         <div class="flex gap-2">
             <button id="AnnulerForm"
+            type="button"
             class="flex border px-6 text-gray-900 p-1.5 rounded-lg font-semibold items-center justify-center cursor-pointer hover:bg-green-300">Annuler</button>
             <button id="EnregestrerForm"
             type="submit"
             class="flex flex-1 bg-amber-700 p-1.5 rounded-lg font-semibold items-center justify-center text-green-50 cursor-pointer hover:bg-green-900">Enregestrer</button>
         </div>
         `
-            body.appendChild(form2)
+            body.appendChild(parentForm)
+            parentForm.append(form2)
             replisSelectFom()
 
             const annuler = document.getElementById("AnnulerForm")
             annuler.addEventListener("click", e => {
                 e.preventDefault()
-                form2.remove()
+                parentForm.remove()
                 fakeId = null
             });
             replisageForModif(card)

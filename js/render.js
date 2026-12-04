@@ -1,7 +1,7 @@
 import { sauvguarder } from "./storage.js"
 export function renderPlantes(data) {
     const container = document.getElementById("container")
-    if(data.length === 0){
+    if (data.length === 0) {
         container.innerHTML = `
          <div class="col-span-full flex flex-col items-center p-8 text-2xl text-gray-700 border rounded-xl text-center">
             <h2 class="font-bold text-xl">
@@ -36,7 +36,7 @@ export function renderPlantes(data) {
                     </div>
                     <div>
                         <p class="font-semibold text-gray-600">Prix unitaire</p>
-                        <span class="Prix text-green-900 font-bold">${card.price},00 DH</span>
+                        <span class="Prix text-green-900 font-bold">${card.price} DH</span>
                     </div>
                     <span class="badgeCritique absolute top-4 right-4 hidden text-green-100 bg-red-700/80 rounded-lg text-center flex items-center px-2"><span class="material-symbols-outlined">error</span>critique</span>
                 </div>
@@ -66,11 +66,11 @@ export function suppression() {
     container.addEventListener("click", event => {
         const plantSibling = event.target.closest('.delete')
         if (!plantSibling) return;
-        if(!confirm("Voulez-vous supprimer cet élément ?")) return
+        if (!confirm("Voulez-vous supprimer cet élément ?")) return
         const id = plantSibling.dataset.id
-        
+
         const donnesLocalStorage = JSON.parse(localStorage.getItem("plantesData"))
-        
+
         const position = donnesLocalStorage.findIndex(Element => Element.id === id)
         donnesLocalStorage.splice(position, 1)
         statistique(donnesLocalStorage)
@@ -105,8 +105,11 @@ export function statistique(data) {
     const QteTotale = document.getElementById("Qte-totale")
     const ValeurTotale = document.getElementById("Valeur-totale")
 
-    let referNumber = data.reduce((totale, element) => {
-            return totale + 1
+    const referNumber = data.reduce((total, element) => {
+        if (element.quantity > 0) {
+            return total + 1
+        }
+        return total
     }, 0)
 
     let Qte = data.reduce((totale, element) => {
@@ -116,7 +119,7 @@ export function statistique(data) {
     let chiffreAffaire = data.reduce((totale, element) => {
         return totale + Number(element.price) * Number(element.quantity)
     }, 0)
-    
+
     References.textContent = referNumber
     QteTotale.textContent = Qte
     ValeurTotale.textContent = chiffreAffaire

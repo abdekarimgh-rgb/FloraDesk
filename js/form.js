@@ -138,7 +138,7 @@ function validationFOrm() {
     const image = document.getElementById("URLImg-form")
 
     const alertName = document.querySelector(".alertName")
-    const regexName = /^[a-zA-Z\s-]{3,}$/
+    const regexName = /^[a-zA-ZÀ-ÿ\s-]{3,}$/
 
     if (!regexName.test(name.value)) {
         alertName.textContent = "Le nom doit contient plus de 2 caracteres"
@@ -190,18 +190,19 @@ function validationFOrm() {
     //la quantite number deja;
 
     const alertprixForm = document.querySelector(".alertprixForm")
-    if (price.value === "") {
-        alertprixForm.textContent = "Veuillez saisir un prix"
+    const regexPrice = /^\d+(\.\d{1,2})?$/
+    if (!regexPrice.test(price.value)) {
+        alertprixForm.textContent = "Veuillez saisir un prix validé"
         return false
     }
     else {
         alertprixForm.textContent = ""
     }
 
-    const regexURLimg = /^https:\/\//
+    const regexURLimg = /^https?:\/\/.+/
     const alertURLImg = document.querySelector(".alertURLImg")
     if (image.value === "" || !regexURLimg.test(image.value)) {
-        alertURLImg.textContent = "Veuillez entre un URL image"
+        alertURLImg.textContent = "Veuillez entre un URL image valide"
         return false
     }
     else {

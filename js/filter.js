@@ -28,13 +28,16 @@ export function filter() {
         const sershValue = searchName.value.toLowerCase().trim()
 
         const filterValue = donnesLocaleStorage.filter(Element => {
-            const sersh = Element.name.toLowerCase().includes(sershValue)
+            console.log(Element.scientificName)
+            console.log(sershValue)
+            console.log(Element.scientificName.toLowerCase().trim().includes(sershValue))
+            const sersh = Element.name.toLowerCase().includes(sershValue) || (Element.scientificName).toLowerCase().trim().includes(sershValue)
             const filter = categories.value === "Tous" || Element.category === categories.value
             return sersh && filter
         })
 
         renderPlantes(filterValue)
-        trieAlphabit(filterValue)
+        //trieAlphabit(filterValue)
     }
 
     searchName.addEventListener("input", apliqueFilter)

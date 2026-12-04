@@ -17,7 +17,7 @@ export function renderPlantes(data) {
                 <article id="${card.id}" class="plantCard relative rounded-xl bg-green-50 shadow-lg hover:scale-101 hover:shadow-amber-950">
             <div class="relative overflow-hidden w-full h-44">
                 <img src="${card.image}"
-                    alt="${card.scientificName}" class="rounded-xl h-full w-full object-cover">
+                    alt="${card.scientificName}" class="rounded-xl h-full w-full object-cover bg-gray-200">
                 <span class="categorieCard absolute bg-green-600/50 rounded-lg px-2 top-4 left-4 text-gray-100">${card.category}</span>
             </div>
             <div class="p-4 text-gray-900">

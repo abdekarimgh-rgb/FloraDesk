@@ -201,7 +201,7 @@ function validationFOrm() {
 
     const regexURLimg = /^https?:\/\/.+/
     const alertURLImg = document.querySelector(".alertURLImg")
-    if (image.value === "" || !regexURLimg.test(image.value)) {
+    if (!image.value === "" && !regexURLimg.test(image.value)) {
         alertURLImg.textContent = "Veuillez entre un URL image valide"
         return false
     }
@@ -245,7 +245,9 @@ export function recuperationObjet() {
         image: image
     }
 
-    if (objet.id === null || objet.name === "" || objet.scientificName === "" || objet.category === "" || objet.exposition === "" || objet.watering === "" || objet.quantity === "" || objet.price === "" || objet.image === "") {
+    if (objet.id === null || objet.name === "" || objet.scientificName === "" || objet.category === "" || objet.exposition === "" || objet.watering === "" || objet.quantity === "" || objet.price === ""
+        
+    ) {
         return false
     }
     console.log(objet)

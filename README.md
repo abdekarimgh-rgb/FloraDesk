@@ -4,7 +4,7 @@
 
 ## Fonctionnalités
 
-### Gestion des plantes (CRUD)
+### Gestion des plantes
 
 - Ajouter une nouvelle plante.
 - Modifier les informations d'une plante.

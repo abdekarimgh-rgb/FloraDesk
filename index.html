@@ -20,7 +20,7 @@
 </head>
 
 <body class="bg-green-200 flex flex-col gap-4">
-    <header class="bg-green-300 shadow-sm shadow-gray-300 h-14 flex items-center justify-between px-4">
+    <header class="bg-green-500/50 shadow-sm shadow-green-300 h-14 flex items-center justify-between px-4">
         <div>
             <img src="assets/image/logo- svg.svg" alt="logo FloraDesk" class="h-16">
         </div>
@@ -32,7 +32,7 @@
                 <h2>Tableau de bord</h2>
             </div>
             <button id="ajoute-plante"
-                class="flex bg-amber-700 p-1.5 rounded-lg font-semibold items-center justify-center text-green-50"><img
+                class="flex bg-amber-700 p-1.5 rounded-lg font-semibold items-center justify-center text-green-50 hover:scale-101 hover:shadow-slate-900 shadow-sm"><img
                     src="assets/image/plus.svg" alt="add">Ajouter une plante</button>
         </section>
 
@@ -68,7 +68,7 @@
 
         <div class="text-red-600 border border-red-600 bg-red-200 p-2 mt-6 rounded-lg flex gap-1">
             <span class="material-symbols-outlined">error</span>
-            <p id="criticalBanner">0 plantes en stock critique (quantité < 6)</p>
+            <p id="criticalBanner">0 plantes en stock critique (quantité inferieur 6)</p>
         </div>
 
         <section class="bg-green-50 rounded-lg mt-6 pb-2 shadow-sm shadow-green-700">
@@ -132,7 +132,7 @@
                 </select>
             </div>
             <div class="my-2 text-gray-800">
-                <input type="checkbox" name="" id="">
+                <input type="checkbox" name="" id="checkbox_critique">
                 <span>Uniquement stock critique (inferieur 5)</span>
             </div>
         </section>

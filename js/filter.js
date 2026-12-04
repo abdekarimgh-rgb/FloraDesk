@@ -37,7 +37,7 @@ export function filter() {
         })
 
         renderPlantes(filterValue)
-        //trieAlphabit(filterValue)
+        trieAlphabit(filterValue)
     }
 
     searchName.addEventListener("input", apliqueFilter)
@@ -68,5 +68,22 @@ export function trieAlphabit(data){
         }
          renderPlantes(data)
     })
-   
+   critiquecheckbox(data)
+}
+
+export function critiquecheckbox(data) {
+    const critiquecheck = document.getElementById("checkbox_critique")
+    critiquecheck.addEventListener("change", event=>{
+        const value = critiquecheck.checked
+        if(value === true){
+            const critiques = data.filter(Element=>{
+                return Element.quantity <= 5
+            })
+            renderPlantes(critiques)
+        }
+        else{
+            renderPlantes(data)
+        }
+    })
+    
 }

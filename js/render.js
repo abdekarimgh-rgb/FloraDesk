@@ -97,7 +97,7 @@ function badgeCritique(data) {
         }
         return total
     }, 0)
-    criticalBanner.textContent = `${plantesCritique} plantes en stock critique (quantité < 6)`
+    criticalBanner.textContent = `${plantesCritique} plantes en stock critique (quantité inferieur 6)`
 }
 
 export function statistique(data) {

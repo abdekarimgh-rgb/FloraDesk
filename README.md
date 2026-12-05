@@ -112,6 +112,13 @@ Lancer `index.html` avec **Live Server** dans VS Code.
 
 - [Open-Meteo](https://open-meteo.com/) — API météorologique pour récupérer les données météo.
 
+## Captures d'écran
+
+![Page d'accueil pc](./assets/image/inteface-pc-plantes.png)
+![Page d'accueil tablet](./assets/image/inteface-tablet.png)
+![Page d'accueil mobile](./assets/image/inteface-mobile.png)
+![formulaire](./assets/image/inteface-pc-form.png)
+
 ## Auteur
 
 **Abdelkarim Ghandour**

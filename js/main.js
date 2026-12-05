@@ -3,9 +3,11 @@ import { suppression, statistique, pagination, messageCritique } from "./render.
 import { getPlantes } from "./plantes.js";
 import { filter } from "./filter.js";
 import { trieAlphabit } from "./filter.js";
-import { sershVilleMeteo } from "./weather.js";
+import { sershVilleMeteo, lastVille } from "./weather.js";
 
 const data = await getPlantes()
+
+lastVille()
 pagination(data, 1)
 messageCritique()
 formAjoute()

@@ -69,6 +69,7 @@ export function sershVilleMeteo() {
 export function lastVille() {
     let ville = JSON.parse(localStorage.getItem("ville"))
     let meteo = JSON.parse(localStorage.getItem("meteo"))
+    if(!meteo || !ville) return
     console.log(ville)
     let current = meteo.current
     console.log(current)

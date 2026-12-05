@@ -1,4 +1,4 @@
-import { renderPlantes } from "./render.js"
+import { pagination } from "./render.js"
 
 function remplisFilter() {
     const donnesLocalstorage = JSON.parse(localStorage.getItem("plantesData"))
@@ -6,6 +6,8 @@ function remplisFilter() {
         return Element.category
     })
     const categories = document.getElementById("categories")
+    categories.innerHTML=""
+    categories.innerHTML = `<option value="Tous">Touts les categories</option>`
     const cat = new Set(option1)
     
     cat.forEach(Element => {
@@ -28,16 +30,14 @@ export function filter() {
         const sershValue = searchName.value.toLowerCase().trim()
 
         const filterValue = donnesLocaleStorage.filter(Element => {
-            console.log(Element.scientificName)
-            console.log(sershValue)
-            console.log(Element.scientificName.toLowerCase().trim().includes(sershValue))
+            
             const sersh = Element.name.toLowerCase().includes(sershValue) || (Element.scientificName).toLowerCase().trim().includes(sershValue)
             const filter = categories.value === "Tous" || Element.category === categories.value
             return sersh && filter
         })
 
-        renderPlantes(filterValue)
         trieAlphabit(filterValue)
+        pagination(filterValue, 1)
     }
 
     searchName.addEventListener("input", apliqueFilter)
@@ -66,7 +66,12 @@ export function trieAlphabit(data){
         else if(value === ("Quantité décroissant")){
             data.sort((a,b)=> b.quantity - a.quantity)
         }
-         renderPlantes(data)
+        else{
+            const donnesLocaleStorage = JSON.parse(localStorage.getItem("plantesData"))
+            pagination(donnesLocaleStorage, 1)
+            return
+        }
+         pagination(data, 1)
     })
    critiquecheckbox(data)
 }
@@ -79,11 +84,13 @@ export function critiquecheckbox(data) {
             const critiques = data.filter(Element=>{
                 return Element.quantity <= 5
             })
-            renderPlantes(critiques)
+            pagination(critiques,1)
         }
         else{
-            renderPlantes(data)
+            pagination(data,1)
+
         }
+        filter()
     })
     
 }

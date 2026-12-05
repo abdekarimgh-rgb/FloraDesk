@@ -42,10 +42,11 @@ export function sershVilleMeteo() {
 
     Actualiser.addEventListener("click", async event => {
         const city = searchMeteo.value.toLowerCase().trim()
-        console.log("test")
+        
         const weatherCity = await getWeather(city)
         const current = weatherCity.current
         console.log(current)
+
         if(current){
         const temperature = current.temperature_2m
         const vent = current.wind_speed_10m

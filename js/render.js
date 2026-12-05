@@ -1,4 +1,5 @@
 import { sauvguarder } from "./storage.js"
+import { trieAlphabit } from "./filter.js"
 export function renderPlantes(data) {
     const container = document.getElementById("container")
     if (data.length === 0) {
@@ -26,7 +27,11 @@ export function renderPlantes(data) {
                         <h3 class="namePlante text-lg font-semibold">${card.name}</h3>
                         <p class="scientificName text-sm text-gray-600">${card.scientificName}</p>
                     </div>
-                    <span class="exposition rounded-lg px-2 bg-green-600/50">${card.exposition}</span>
+                    <div class="flex justify-between text-slate-900">
+                        <span class="exposition rounded-lg px-2 bg-green-600/50">${card.exposition}</span>
+                        <span class="exposition rounded-lg px-2 bg-green-600/50">watering: <b>${card.watering}</b></span>
+                    </div>
+                    
                 </div>
                 <hr class="text-green-600 m-4">
                 <div class="flex justify-between">
@@ -75,7 +80,9 @@ export function suppression() {
         donnesLocalStorage.splice(position, 1)
         statistique(donnesLocalStorage)
         sauvguarder(donnesLocalStorage)
-        renderPlantes(donnesLocalStorage)
+        trieAlphabit(donnesLocalStorage)
+        pagination(donnesLocalStorage, 1)
+        messageCritique()
     })
 }
 
@@ -90,6 +97,10 @@ function badgeCritique(data) {
             badge.classList.add("hidden")
         }
     })
+}
+
+export function messageCritique() {
+    const data = JSON.parse(localStorage.getItem("plantesData"))
     const criticalBanner = document.getElementById("criticalBanner")
     let plantesCritique = data.reduce((total, Q) => {
         if (Q.quantity <= 5) {
@@ -123,4 +134,39 @@ export function statistique(data) {
     References.textContent = referNumber
     QteTotale.textContent = Qte
     ValeurTotale.textContent = chiffreAffaire
+}
+
+
+export function pagination(data, pageActuelle) {
+    const limite = 8;
+    const start = (pageActuelle - 1) * limite
+    const end = start + limite;
+    const dataPagini = data.slice(start, end)
+
+    renderPlantes(dataPagini)
+
+    const pagine = document.querySelector(".pagination")
+
+    const tabIndex = [...Array(Math.ceil(data.length / limite)).keys()]
+
+    const paginAfficher = tabIndex.map(elemnet => {
+        let color = ""
+        const active = pageActuelle === elemnet + 1 ? color = "bg-green-700" : color = "bg-green-300"
+        return `<li class="page ${color} rounded-lg p-3 cursor-pointer" data-page="${elemnet + 1}">${elemnet + 1}</li>`
+    })
+
+
+    pagine.innerHTML = ""
+    pagine.innerHTML = paginAfficher.join("")
+    catchNUmberPage()
+    function catchNUmberPage() {
+        pagine.addEventListener("click", event => {
+            event.stopPropagation();
+
+            const page = event.target.closest(".page")
+            if (!page) return;
+            const number = Number(page.dataset.page)
+            pagination(data, number)
+        })
+    }
 }

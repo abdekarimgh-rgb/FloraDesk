@@ -1,4 +1,5 @@
-import { renderPlantes, statistique } from "./render.js";
+import { critiquecheckbox, trieAlphabit } from "./filter.js";
+import { pagination, messageCritique, statistique } from "./render.js";
 import { sauvguarder, sauvguarderId } from "./storage.js"
 
 let fakeId = null;
@@ -54,7 +55,7 @@ export function formAjoute() {
                 <p class="alertexpositionForm text-red-700"></p>
             </div>
         </div>
-        <div class="flex flex-col flex-1">
+        <div class="flex flex-col w-full">
             <label for="wateringForm" class="font-semibold">Besoin en arrosage :</label>
             <select name="wateringForm" id="wateringForm"
             class="border border-gray-400 bg-green-200 rounded-lg p-1.5">
@@ -78,7 +79,7 @@ export function formAjoute() {
                 <p class="alertprixForm text-red-700"></p>
             </div>
         </div>
-        <div class="flex flex-col flex-1">
+        <div class="flex flex-col w-full">
             <label for="URLImg-form" class="font-semibold">URL de l'image :</label>
             <input type="text" name="URLImg-form" id="URLImg-form"
             placeholder="https://images.unsplash.com/..."
@@ -111,10 +112,15 @@ export function formAjoute() {
 
             const newPlate = recuperationObjet()
 
-            donnesLocalstorage.push(newPlate)
-            statistique(donnesLocalstorage)
-            renderPlantes(donnesLocalstorage)
+            donnesLocalstorage.unshift(newPlate)
+            console.log(donnesLocalstorage)
+            
             sauvguarder(donnesLocalstorage)
+            pagination(donnesLocalstorage, 1)
+            statistique(donnesLocalstorage)
+            trieAlphabit(donnesLocalstorage)
+            critiquecheckbox(donnesLocalstorage)
+            messageCritique()
 
             const statusOperation = document.getElementById('statusOperation')
             statusOperation.textContent = "Element a ete ajoute avec succes"
@@ -250,7 +256,6 @@ export function recuperationObjet() {
     ) {
         return false
     }
-    console.log(objet)
     return objet
 }
 
@@ -321,7 +326,7 @@ export function modifier() {
             const card = donnesLocalstorage.find(Element => {
                 return Element.id === id
             })
-            console.log("card sibli:", card)
+
             const body = document.querySelector("body")
 
             const parentForm = document.createElement("div")
@@ -367,7 +372,7 @@ export function modifier() {
                 <p class="alertexpositionForm text-red-700"></p>
             </div>
         </div>
-        <div class="flex flex-col flex-1">
+        <div class="flex flex-col w-full">
             <label for="wateringForm" class="font-semibold">Besoin en arrosage :</label>
             <select name="wateringForm" id="wateringForm"
             class="border border-gray-400 bg-green-200 rounded-lg p-1.5">
@@ -391,7 +396,7 @@ export function modifier() {
                 <p class="alertprixForm text-red-700"></p>
             </div>
         </div>
-        <div class="flex flex-col flex-1">
+        <div class="flex flex-col w-full">
             <label for="URLImg-form" class="font-semibold">URL de l'image :</label>
             <input type="text" name="URLImg-form" id="URLImg-form"
             placeholder="https://images.unsplash.com/..."
@@ -427,7 +432,7 @@ export function modifier() {
                 if(validationFOrm() === false) return;
 
                 const cardModifier = recuperationObjet()
-                console.log(cardModifier)
+                
                 if (cardModifier) {
                     const newDonnesModif = donnesLocalstorage.map(Element => {
                         if (Element.id === fakeId) {
@@ -445,8 +450,13 @@ export function modifier() {
 
                         statusOperation.textContent = ""
                     }, 3000)
-                    renderPlantes(newDonnesModif)
+                    pagination(newDonnesModif, 1)
+                    trieAlphabit(newDonnesModif)
+                    critiquecheckbox(newDonnesModif)
+                    
+                    //renderPlantes(newDonnesModif)
                     sauvguarder(newDonnesModif)
+                    messageCritique()
                 }
             })
         }
